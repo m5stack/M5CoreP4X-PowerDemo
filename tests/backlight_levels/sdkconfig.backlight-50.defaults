@@ -1,0 +1,5 @@
+# backlight_levels variant: backlight at 50 % PWM duty for the backlight_50 item.
+# Only the test id and the selection above are overridden; the base file
+# sdkconfig.defaults is always applied first.
+CONFIG_PDEMO_TEST_ID="backlight_50"
+CONFIG_PDEMO_BL_LEVEL=50

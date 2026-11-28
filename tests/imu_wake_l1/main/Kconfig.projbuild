@@ -1,0 +1,22 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "imu_wake_l1_odr52"
+        help
+            Must match the test item id verbatim, including the variant
+            suffix. The firmware prints it in the last line of the state
+            contract: `STATE_ENTERED mode=<id>`.
+
+    config PDEMO_IMU_ODR_SEL
+        int "IMU ODR selection: 52 = 52 Hz, 12 = 12.5 Hz"
+        default 52
+        range 12 52
+        help
+            Selects the accelerometer/gyroscope output data rate used for the
+            any-motion wake configuration. The LSM6DS3TR-C has no 50 Hz step,
+            so 52 Hz is the closest one to 50 Hz; 12 selects the 12.5 Hz step,
+            the lowest rate of the part. No other value is accepted by the
+            board layer.
+
+endmenu

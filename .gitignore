@@ -36,6 +36,7 @@
 
 # Build files
 build/
+build*/
 cmake-build-*/
 managed_components/
 
@@ -59,3 +60,21 @@ bin/
 obj/
 
 *.code-workspace
+
+# ESP-IDF generated config per test project (build artifacts stay local)
+sdkconfig
+sdkconfig.old
+sdkconfig.orig
+build.log
+*.elf
+*.map
+
+# Workspace artifacts never belong in this repository (the workspace lives
+# outside the repository). These entries only guard against an accidental add.
+state/
+bench/
+work/
+records/
+runs/
+results/
+*.log

@@ -1,0 +1,3 @@
+# touch_wake_l2 variant: low-power scan (CST3XX_MODE_LP) with GPIO1 armed.
+# Candidate for a lower wake-armed current that still detects a touch.
+CONFIG_PDEMO_TOUCH_WAKE_MODE=3

@@ -1,0 +1,20 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "wifi_periodic_traffic"
+        help
+            Must match the tests/<dir> directory name verbatim. The firmware
+            prints it in the last line of the state contract:
+            `STATE_ENTERED mode=<id>`.
+
+    config PDEMO_PING_TARGET
+        string "ICMP echo target (IPv4 address, empty = the IPv4 gateway)"
+        default ""
+        help
+            Target of the periodic ICMP echo requests. An empty value keeps the
+            state self-contained: it pings the station's IPv4 gateway, which is
+            the only address the state can be sure exists. A literal dotted
+            IPv4 address (for example 192.168.0.1) is used instead when set.
+
+endmenu

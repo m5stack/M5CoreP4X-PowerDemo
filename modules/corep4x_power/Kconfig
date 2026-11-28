@@ -1,0 +1,58 @@
+menu "CoreP4X low-power pin parking"
+
+config COREP4X_SLEEP_PINS_P4
+    bool "Park the ESP32-P4 pads in deep sleep"
+    default n
+    help
+        Drive or bias the ESP32-P4 pads of the always-powered peripherals
+        (audio, microSD, RMII, ESP32-C6, touch). The IR/Grove rows and the
+        internal I2C pair belong to COREP4X_SLEEP_PINS_P4_MISC and are applied
+        by that group.
+
+        Off by default: at 3.7 V l2_deep_sleep measured 1474.3 uA with the IOE
+        group only and 1518.5 uA with this group added (+44.2 uA). The rows are
+        now polarity-matched against the measured board bias - G40 (C6 WAKE)
+        and G35 (RMII TXD1) were the reversed rows and are parked as inputs -
+        and a bias re-read reports no remaining reversed pin, so the residual
+        cost is the parking itself and the group stays off until it is
+        explained.
+
+config COREP4X_SLEEP_PINS_P4_MISC
+    bool "Park the always-connected ESP32-P4 pads in deep sleep"
+    default y
+    help
+        Give the four always-connected pads (IR RX/TX, Grove I2C) and the
+        internal I2C pair a defined level in every deep-sleep state. The IR and
+        Grove downstream parts sit on rails that are off in L2 and the internal
+        I2C has 2.2K pull-ups to the live 3V3_L2 rail, so these six pads need a
+        level regardless of the other P4 rows.
+
+        Separate from COREP4X_SLEEP_PINS_P4 on purpose: enabling the whole P4
+        table was measured at +44.2 uA, while these six rows are the ones that
+        have to be parked. With both groups at their defaults every row of the
+        P4 table is applied exactly once.
+
+config COREP4X_SLEEP_PINS_IOE
+    bool "Park the M5IOE1 pads in deep sleep"
+    default y
+    help
+        Give every M5IOE1 IO a defined level before the IOE goes to its I2C
+        idle sleep. The IOE runs from 3V3_L2, which stays powered in L2, so the
+        pads keep their configuration for the whole sleep. Measured cost: none
+        (1474.5 uA with the group on, 1474.0 uA without).
+
+config COREP4X_SLEEP_PINS_PM1
+    bool "Park the M5PM1 GPIOs in deep sleep"
+    default y
+    help
+        Give every M5PM1 GPIO a defined level in the same direction as the
+        board bias: interrupt inputs that are not wake sources are driven high
+        push-pull, pads with no board bias stay high-impedance inputs, and the
+        PM1 interrupt output plus the armed wake inputs are left untouched.
+
+        Measured at 3.7 V: +0.0 uA (1518.53 -> 1518.51 uA) once the pull
+        directions follow the bias readback. The earlier +124.4 uA came from
+        internal pull-ups fighting nodes that measure low (PYG0_IMU_INT is held
+        low by the parked IMU INT1, PYG1_CHG_PROG is low without VBUS).
+
+endmenu

@@ -1,0 +1,4 @@
+# touch_wake_l2 variant: controller in DEEPSLEEP, GPIO1 still armed on EXT1.
+# Same touch handling as l2_deep_sleep; only the P4 wake wiring is kept, so the
+# difference to the normal-scan build is the controller's scan current alone.
+CONFIG_PDEMO_TOUCH_WAKE_MODE=2

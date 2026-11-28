@@ -1,0 +1,25 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "wifi_light_sleep"
+        help
+            Must match the tests/<dir> directory name verbatim. The firmware
+            prints it in the last line of the state contract:
+            `STATE_ENTERED mode=<id>`.
+
+    config PDEMO_WIFI_LS_SKIP_WIFI
+        bool "Skip the Wi-Fi connection (P4-only light-sleep floor)"
+        default n
+        help
+            Leave the ESP-Hosted link down: the ESP32-C6 is held in reset, the
+            transport is not initialised and nothing is associated. The
+            peripheral shutdown and the esp_pm_configure() call are unchanged,
+            so the state differs from the measured one only by the companion.
+
+            The companion is deliberately held in reset instead of being left
+            alone: without the hosted link it keeps running its retained
+            configuration, which makes it an uncontrolled load in the window.
+            With the option off (the default) the state is the connected one.
+
+endmenu

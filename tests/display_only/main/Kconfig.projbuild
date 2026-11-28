@@ -1,0 +1,11 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "display_only"
+        help
+            Must match the tests/<dir> directory name verbatim. The firmware
+            prints it in the last line of the state contract:
+            `STATE_ENTERED mode=<id>`.
+
+endmenu

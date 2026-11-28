@@ -1,0 +1,18 @@
+menu "PDEMO board"
+
+    config PDEMO_WIFI_SSID
+        string "Wi-Fi SSID used by the Wi-Fi projects"
+        default ""
+        help
+            Station SSID for the test projects that need a network connection.
+            The value is read by modules/corep4x_wifi when no SSID is passed
+            explicitly.
+
+    config PDEMO_WIFI_PASSWORD
+        string "Wi-Fi password used by the Wi-Fi projects"
+        default ""
+        help
+            Password that matches PDEMO_WIFI_SSID. Leave both empty when the
+            project does not use Wi-Fi.
+
+endmenu

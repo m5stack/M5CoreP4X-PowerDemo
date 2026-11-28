@@ -1,0 +1,84 @@
+menu "Test support"
+
+    config TEST_SUPPORT_BOOT_DELAY_MS
+        int "Delay before the state contract (ms, 0 = off)"
+        default 0
+        range 0 10000
+        help
+            Delay executed as the first statement of app_main. It shifts the
+            whole boot sequence, which is useful when an external supply or the
+            host side needs time to settle. The repository default is 0, which
+            makes the call a no-op.
+
+    config TEST_SUPPORT_RELEASE_CONSOLE
+        bool "Release the console pins after the state contract"
+        default n
+        help
+            Off by default so a plain repository build keeps logging normally.
+            When enabled, the state contract is followed by: mute logging,
+            redirect stdout/stderr to /dev/null, uninstall the console driver,
+            disable the USB PHY pad, gate the USB-Serial-JTAG module clock and
+            leave the data pins as floating inputs.
+
+    config TEST_SUPPORT_RELEASE_TX_GPIO
+        int "Console TX GPIO to release (-1 = none)"
+        depends on TEST_SUPPORT_RELEASE_CONSOLE
+        default -1
+        range -1 63
+        help
+            -1 means "not handled". Must match the TX pin actually used by the
+            console.
+
+    config TEST_SUPPORT_RELEASE_RX_GPIO
+        int "Console RX GPIO to release (-1 = none)"
+        depends on TEST_SUPPORT_RELEASE_CONSOLE
+        default -1
+        range -1 63
+        help
+            -1 means "not handled". Must match the RX pin actually used by the
+            console.
+
+    config TEST_SUPPORT_RELEASE_TARGET_USB
+        bool "Release the USB-Serial-JTAG console instead of UART pins"
+        default n
+        help
+            Select this when the console runs on USB-Serial-JTAG. The release
+            order is: mute logging, redirect stdio, uninstall the driver,
+            disable the PHY pad, gate the module clock, then reset the D-/D+
+            pins to floating inputs. The pad must be disabled before the pins
+            are reset, otherwise they stay owned by the USB peripheral.
+
+    config TEST_SUPPORT_RELEASE_DM_GPIO
+        int "USB D- (DM) GPIO to release (-1 = none)"
+        depends on TEST_SUPPORT_RELEASE_TARGET_USB
+        default 19
+        range -1 63
+        help
+            Must match the D- pin used by the USB-Serial-JTAG console. On
+            ESP32-P4 this pin is 24; the value is supplied by the project
+            configuration, the Kconfig default is only a placeholder.
+
+    config TEST_SUPPORT_RELEASE_DP_GPIO
+        int "USB D+ (DP) GPIO to release (-1 = none)"
+        depends on TEST_SUPPORT_RELEASE_TARGET_USB
+        default 20
+        range -1 63
+        help
+            Must match the D+ pin used by the USB-Serial-JTAG console. On
+            ESP32-P4 this pin is 25; the value is supplied by the project
+            configuration, the Kconfig default is only a placeholder.
+
+    config TEST_SUPPORT_SLEEP_HOLD_MS
+        int "Keep the console alive for N ms after the contract (0 = off)"
+        default 0
+        range 0 600000
+        help
+            Keep the firmware running for N ms after the state contract before
+            the console is released and the low-power state is entered. This
+            gives a host time to attach to the port before the console or the
+            whole board disappears.
+            The device still draws milliamps during this window, so any window
+            analysis has to leave this period out. Repository default 0.
+            Note: this is an observation aid, not a power-state feature.
+
+endmenu

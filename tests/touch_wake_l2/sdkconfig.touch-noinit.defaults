@@ -1,0 +1,4 @@
+# touch_wake_l2 variant: reset pulse only, no I2C configuration.
+# The controller is left in its power-on default state while GPIO1 stays armed
+# on EXT1, which is the control for "everything except the driver bring-up".
+CONFIG_PDEMO_TOUCH_WAKE_MODE=1

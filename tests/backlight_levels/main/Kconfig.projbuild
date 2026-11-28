@@ -1,0 +1,21 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "backlight_50"
+        help
+            Must match one of the three item ids of this project: backlight_0,
+            backlight_50 or backlight_100. The firmware prints it in the last
+            line of the state contract: `STATE_ENTERED mode=<id>`.
+
+    config PDEMO_BL_LEVEL
+        int "Backlight PWM duty in percent"
+        range 0 100
+        default 50
+        help
+            Backlight level of this build. The variant files
+            sdkconfig.backlight-0.defaults, sdkconfig.backlight-50.defaults and
+            sdkconfig.backlight-100.defaults set this value together with
+            PDEMO_TEST_ID; the base project keeps 50.
+
+endmenu

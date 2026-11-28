@@ -1,0 +1,19 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "full_load"
+        help
+            Must match the tests/<dir> directory name verbatim. The firmware
+            prints it in the last line of the state contract:
+            `STATE_ENTERED mode=<id>`.
+
+    config PDEMO_FULL_LOAD_ENABLE
+        bool "Enable the full-load item (safety gate)"
+        default n
+        help
+            The full-load item refuses to run until this is set. Enable it only
+            after the safety gate (rated current, supply limit, temperature
+            limit, stop method, duration cap) has been signed off.
+
+endmenu

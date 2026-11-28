@@ -1,0 +1,31 @@
+menu "PDEMO project"
+
+    config PDEMO_TEST_ID
+        string "Test identifier reported in STATE_ENTERED"
+        default "touch_wake_l2"
+        help
+            Must match the tests/<dir> directory name verbatim. The firmware
+            prints it in the last line of the state contract:
+            `STATE_ENTERED mode=<id>`.
+
+    config PDEMO_TOUCH_WAKE_MODE
+        int "CST3XX state while the P4 is armed for touch wake"
+        default 3
+        range 0 3
+        help
+            Selects what the touch controller does while the P4 sleeps with
+            the INT line armed on EXT1. 3 is the default: the controller keeps
+            scanning at the reduced low-power duty cycle, so the open-drain INT
+            line still reports a touch while the scan current is lower than in
+            the normal reporting mode (3.7 V: 5.37 mA -> 4.10 mA, stable
+            segment).
+
+              0 = normal scan (driver bring-up, controller keeps reporting)
+              1 = reset pulse only, no I2C configuration (power-on default)
+              2 = DEEPSLEEP command (same as l2_deep_sleep; no touch wake)
+              3 = low-power scan (CST3XX_MODE_LP, still touch-detectable)
+
+            Only the wake state changes; the P4 side (GPIO1 in EXT1 with the
+            LP pull-up frozen) is identical for every value.
+
+endmenu

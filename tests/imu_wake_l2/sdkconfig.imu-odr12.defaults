@@ -1,0 +1,5 @@
+# imu_wake_l2 variant: any-motion at ODR_12_5HZ, the lowest rate of the part.
+# Only the test id and the selection above are overridden; the base file
+# sdkconfig.defaults is always applied first.
+CONFIG_PDEMO_TEST_ID="imu_wake_l2_odr12"
+CONFIG_PDEMO_IMU_ODR_SEL=12

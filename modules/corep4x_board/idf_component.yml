@@ -1,0 +1,15 @@
+## Pinned versions for the CoreP4X board layer.
+##
+## These follow M5CoreP4X-UserDemo/dependencies.lock at commit cd1e1bd0.
+## esp_lcd_touch is pinned to 1.2.1 because the CST3XX driver and the board
+## layer use the 1.x coordinate API.
+dependencies:
+  idf: ">=6.1"
+  espressif/i2c_bus: "1.5.2"
+  espressif/esp_lcd_touch: "1.2.1"
+  espressif/cmake_utilities: "1.1.1"
+  espressif/esp_codec_dev: "1.5.10"
+  espressif/esp-sr: "2.4.6"
+  espressif/esp-dsp: "1.8.0"
+  espressif/wifi_remote_over_eppp: "0.3.2"
+  espressif/eppp_link: "1.1.5"
